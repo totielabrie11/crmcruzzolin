@@ -1,0 +1,23 @@
+# render.yaml — deploy automático en Render.com
+# Subí este archivo en la raíz del repo
+
+services:
+  - type: web
+    name: crm-backend
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false          # se carga manualmente en Render dashboard
+      - key: JWT_SECRET
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+    healthCheckPath: /health
